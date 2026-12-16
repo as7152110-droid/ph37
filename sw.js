@@ -1,9 +1,9 @@
 const prefix = "ph37-shell:" + self.registration.scope + ":";
-const name = prefix + "21edb725932b210d";
+const name = prefix + "5453ecb1531487de";
 const fromScope = (file) => new URL(file, self.registration.scope).href;
 const index = fromScope("./index.html");
 const pages = [self.registration.scope, index, ...["demo.html","share.html","ph37.html","1x.html","app.html"].map(fromScope)];
-const assets = ["./1x.html","./app.html","./assets/PolygonPanel-BP8ncH9L.js","./assets/Scanner-BnR1KnAZ.js","./assets/index-CEFKaBoF.css","./assets/index-C_S_n-Lc.js","./assets/inter-cyrillic-wght-normal-2agz58b6.woff2","./assets/inter-latin-wght-normal-B-_oQOMI.woff2","./assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2","./assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2","./demo.html","./fonts/Roboto-OFL.txt","./fonts/roboto-cyrillic.woff2","./fonts/roboto-latin.woff2","./index.html","./manifest.webmanifest","./ph37-health.json","./ph37-runner-192.png","./ph37-runner-384.png","./ph37-runner-512.png","./ph37.html","./rabbit-180.png","./rabbit-192.png","./rabbit-48.png","./rabbit-512.png","./rabbit-mask.png","./runner.webp","./share.html","./track.webp"].map(fromScope);
+const assets = ["./1x.html","./app.html","./assets/PolygonPanel-CVIP8_p-.js","./assets/Scanner-BDlGH32Y.js","./assets/index-BCC-kVsp.js","./assets/index-CEFKaBoF.css","./assets/inter-cyrillic-wght-normal-2agz58b6.woff2","./assets/inter-latin-wght-normal-B-_oQOMI.woff2","./assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2","./assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2","./demo.html","./fonts/Roboto-OFL.txt","./fonts/roboto-cyrillic.woff2","./fonts/roboto-latin.woff2","./index.html","./manifest.webmanifest","./perched-180.png","./perched-192.png","./perched-48.png","./perched-512.png","./perched-mask.png","./ph37-health.json","./ph37-runner-192.png","./ph37-runner-384.png","./ph37-runner-512.png","./ph37.html","./runner.webp","./share.html","./track.webp"].map(fromScope);
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(name).then((cache) => cache.addAll(assets.map(url=>new Request(url,{cache:"reload"})))));
 });
@@ -19,7 +19,7 @@ self.addEventListener("push", event => {
   let test = false;
   try { test = event.data?.json()?.test === true; } catch {}
   event.waitUntil(self.registration.showNotification("Ph3/7", {
-    body: test ? "Проверка прошла. Push работает." : "Новое личное сообщение", tag: test ? "ph37-test" : "ph37-inbox", icon: fromScope("./rabbit-192.png")
+    body: test ? "Проверка прошла. Push работает." : "Новое личное сообщение", tag: test ? "ph37-test" : "ph37-inbox", icon: fromScope("./perched-192.png")
   }));
 });
 self.addEventListener("notificationclick", (event) => {
