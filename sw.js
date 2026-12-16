@@ -1,9 +1,9 @@
 const prefix = "ph37-shell:" + self.registration.scope + ":";
-const name = prefix + "aa06f33ce2a9377f";
+const name = prefix + "697c54aac8466a4a";
 const fromScope = (file) => new URL(file, self.registration.scope).href;
 const index = fromScope("./index.html");
 const pages = [self.registration.scope, index, ...["demo.html","share.html","ph37.html","1x.html","app.html"].map(fromScope)];
-const assets = ["./1x.html","./app.html","./assets/PolygonPanel-D8y_lNQ9.js","./assets/Scanner-Dyh1QDPH.js","./assets/index-BaBadvbN.js","./assets/index-CEFKaBoF.css","./assets/inter-cyrillic-wght-normal-2agz58b6.woff2","./assets/inter-latin-wght-normal-B-_oQOMI.woff2","./assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2","./assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2","./demo.html","./fonts/Roboto-OFL.txt","./fonts/roboto-cyrillic.woff2","./fonts/roboto-latin.woff2","./index.html","./manifest.webmanifest","./ph37-health.json","./ph37-runner-192.png","./ph37-runner-384.png","./ph37-runner-512.png","./ph37.html","./runner.webp","./share.html","./track.webp"].map(fromScope);
+const assets = ["./1x.html","./app.html","./assets/PolygonPanel-DSfC_KqR.js","./assets/Scanner-Dfj9kOPK.js","./assets/index-CEFKaBoF.css","./assets/index-Cn6hytmL.js","./assets/inter-cyrillic-wght-normal-2agz58b6.woff2","./assets/inter-latin-wght-normal-B-_oQOMI.woff2","./assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2","./assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2","./demo.html","./fonts/Roboto-OFL.txt","./fonts/roboto-cyrillic.woff2","./fonts/roboto-latin.woff2","./index.html","./manifest.webmanifest","./ph37-health.json","./ph37-runner-192.png","./ph37-runner-384.png","./ph37-runner-512.png","./ph37.html","./runner.webp","./share.html","./track.webp"].map(fromScope);
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(name).then((cache) => cache.addAll(assets.map(url=>new Request(url,{cache:"reload"})))));
 });
